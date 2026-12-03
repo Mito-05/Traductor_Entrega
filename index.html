@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Traductor Gratuito</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>Traductor Gratuito</h1>
+    <div id="device-badge" class="badge">Detectando hardware...</div>
+
+    <div class="controls">
+        <strong id="direction-label">Idioma: Inglés ➔ Español</strong>
+        <button id="toggle-btn" class="secondary" type="button">⇄ Cambiar dirección</button>
+    </div>
+
+    <textarea id="input-text" placeholder="Escribe o pega aquí el mensaje del cliente o borrador..."></textarea>
+
+    <div class="controls">
+        <div id="status" class="status-bar">Listo para traducir.</div>
+        <button id="translate-btn" type="button">Traducir</button>
+    </div>
+
+    <div class="output-box" id="output-text">La traducción aparecerá aquí...</div>
+</div>
+
+<script type="module" src="app.js"></script>
+
+</body>
+</html>
