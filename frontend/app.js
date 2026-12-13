@@ -1,19 +1,16 @@
 import { pipeline, env } from 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.4.0';
 
-// Permitir descarga remota de modelos desde Hugging Face Hub
 env.allowLocalModels = false;
 
-// Estado de la aplicación
-let direction = 'en-es'; // 'en-es' o 'es-en'
+let direction = 'en-es';
 let activeDevice = 'wasm';
-const loadedPipelines = {}; // Caché en memoria para no recargar modelos
+const loadedPipelines = {}; 
 
 const models = {
     'en-es': 'Xenova/opus-mt-en-es',
     'es-en': 'Xenova/opus-mt-es-en'
 };
 
-// Referencias al DOM
 const deviceBadge = document.getElementById('device-badge');
 const directionLabel = document.getElementById('direction-label');
 const toggleBtn = document.getElementById('toggle-btn');
@@ -22,7 +19,6 @@ const translateBtn = document.getElementById('translate-btn');
 const statusEl = document.getElementById('status');
 const outputEl = document.getElementById('output-text');
 
-// 1. Detección de aceleración por hardware (WebGPU con fallback a WASM)
 async function detectHardware() {
     if ('gpu' in navigator) {
         try {
@@ -42,7 +38,6 @@ async function detectHardware() {
 
 await detectHardware();
 
-// 2. Alternar dirección de traducción
 toggleBtn.addEventListener('click', () => {
     direction = direction === 'en-es' ? 'es-en' : 'en-es';
     directionLabel.textContent = direction === 'en-es'
@@ -50,7 +45,6 @@ toggleBtn.addEventListener('click', () => {
         : 'Idioma: Español ➔ Inglés';
 });
 
-// 3. Carga del pipeline con fallback transparente si WebGPU falla en tiempo de ejecución
 async function getTranslator(dir) {
     if (loadedPipelines[dir]) {
         return loadedPipelines[dir];
@@ -74,7 +68,6 @@ async function getTranslator(dir) {
             progress_callback: progressCallback
         });
     } catch (err) {
-        // Si WebGPU falla al compilar el modelo, hacemos fallback automático a WASM
         if (activeDevice === 'webgpu') {
             console.warn('Fallo al iniciar modelo en WebGPU, cambiando a WASM...', err);
             activeDevice = 'wasm';
@@ -91,7 +84,6 @@ async function getTranslator(dir) {
     return loadedPipelines[dir];
 }
 
-// 4. Ejecución de la traducción
 translateBtn.addEventListener('click', async () => {
     const text = inputText.value.trim();
     if (!text) {
